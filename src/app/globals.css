@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fffaf4;
+  --surface: #fffefd;
+  --surface-subtle: #f8f0e8;
+  --foreground: #332c2a;
+  --muted: #7a6e69;
+  --primary: #f06f61;
+  --primary-strong: #df5e52;
+  --secondary: #ffe7ab;
+  --secondary-strong: #ffdc84;
+  --border: #eadfd5;
+  --lavender: #e9e2ff;
+  --mint: #dff2e7;
+  --pink: #ffe2e2;
+  --warm: #ffedd6;
+  --ring: rgba(240, 111, 97, 0.3);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+  color-scheme: light;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100dvh;
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family:
+    Pretendard,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Apple SD Gothic Neo",
+    "Noto Sans KR",
+    "Segoe UI",
+    sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: #cadbd1;
+}
+
+.safe-bottom {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+.app-shell {
+  min-height: 100dvh;
+  width: min(100%, 560px);
+  margin-inline: auto;
+  overflow-x: clip;
+  background:
+    radial-gradient(circle at 110% 2%, rgba(255, 226, 226, 0.72), transparent 15rem),
+    radial-gradient(circle at -12% 32%, rgba(255, 231, 171, 0.5), transparent 13rem),
+    var(--background);
+}
+
+.dark-shell {
+  --background: #171412;
+  --surface: #282321;
+  --surface-subtle: #332d2a;
+  --foreground: #f8f3ef;
+  --muted: #a99f99;
+  --primary: #eea078;
+  --primary-strong: #f0b08e;
+  --secondary: #f3d1b8;
+  --secondary-strong: #f7ddca;
+  --border: rgba(255, 255, 255, 0.12);
+  --warm: #2f2926;
+  --ring: rgba(238, 160, 120, 0.35);
+  color: var(--foreground);
+  background:
+    radial-gradient(circle at 8% 0%, rgba(133, 99, 82, 0.72), transparent 22rem),
+    radial-gradient(circle at 110% 46%, rgba(90, 63, 52, 0.34), transparent 24rem),
+    var(--background);
+}
+
+.dark-shell .surface-card {
+  border-color: var(--border);
+  background: rgba(45, 39, 36, 0.9);
+  box-shadow: none;
+}
+
+.surface-card {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: 0 6px 0 rgba(91, 68, 60, 0.055);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 4px 11px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.friendly-title {
+  word-break: keep-all;
+  text-wrap: balance;
+}
+
+.paper-noise {
+  position: relative;
+}
+
+.paper-noise::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
+  content: "";
+  mix-blend-mode: multiply;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.immersive-scene {
+  min-height: 100dvh;
+}
+
+.immersive-scroll {
+  height: 100dvh;
+  overflow-y: auto;
+}
+
+@media (min-width: 680px) {
+  body {
+    padding-block: 24px;
+  }
+
+  .app-shell {
+    min-height: calc(100dvh - 48px);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 36px;
+    box-shadow: 0 30px 80px rgba(91, 68, 60, 0.12);
+  }
+
+  .immersive-scene {
+    min-height: calc(100dvh - 48px);
+  }
+
+  .immersive-scroll {
+    height: calc(100dvh - 48px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
