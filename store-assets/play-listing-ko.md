@@ -70,6 +70,8 @@ Play Console에는 실제 운영 데이터베이스 설정과 배포 상태를 �
 - 앱 아이콘: `store-assets/app-icon-512.png`
 - 그래픽 이미지: `store-assets/feature-graphic-1024x500.png`
 - 휴대전화 스크린샷: `store-assets/screenshots/01-onboarding.png`부터 `04-community.png`까지
+- 7인치 태블릿 스크린샷: `store-assets/tablets/7-inch/01-onboarding.png`부터 `04-community.png`까지
+- 10인치 태블릿 스크린샷: `store-assets/tablets/10-inch/01-onboarding.png`부터 `04-community.png`까지
 
 ## 출시 전 체크
 
