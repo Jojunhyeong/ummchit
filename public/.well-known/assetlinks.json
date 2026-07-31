@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.jojunhyeong.ummchit",
+      "sha256_cert_fingerprints": [
+        "27:8B:E6:84:7D:1F:DC:1C:BD:A3:7F:FE:DD:08:C8:8E:1F:15:8F:6F:0C:CC:E8:DF:E3:5C:1E:DF:70:B8:96:68"
+      ]
+    }
+  }
+]
