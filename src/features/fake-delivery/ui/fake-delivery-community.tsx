@@ -922,13 +922,13 @@ export function FakeDeliveryCommunity({
                   <p className="mt-2 text-[15px] leading-6 text-black/65">
                     {item.reason}
                   </p>
-                  <div className="mt-4 flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3">
+                  <div className="mt-4">
+                    <div className="flex items-center gap-4">
                       <button
                         type="button"
                         disabled={item.reportedByMe}
                         onClick={() => reportReview(item.id)}
-                        className="min-h-9 px-1 text-[10px] font-bold text-black/30 disabled:text-black/20"
+                        className="min-h-9 whitespace-nowrap px-1 text-[10px] font-bold text-black/30 disabled:text-black/20"
                       >
                         {item.reportedByMe ? "신고됨" : "리뷰 신고"}
                       </button>
@@ -944,7 +944,7 @@ export function FakeDeliveryCommunity({
                               void reportReview(item.id, "harassment");
                             }
                           }}
-                          className="min-h-9 px-1 text-[10px] font-bold text-black/30"
+                          className="min-h-9 whitespace-nowrap px-1 text-[10px] font-bold text-black/30"
                         >
                           사용자 신고
                         </button>
@@ -953,7 +953,7 @@ export function FakeDeliveryCommunity({
                         <button
                           type="button"
                           onClick={() => blockReviewAuthor(item)}
-                          className="min-h-9 px-1 text-[10px] font-bold text-black/30"
+                          className="min-h-9 whitespace-nowrap px-1 text-[10px] font-bold text-black/30"
                         >
                           사용자 차단
                         </button>
@@ -964,7 +964,7 @@ export function FakeDeliveryCommunity({
                       disabled={item.reactedByMe}
                       onClick={() => toggleReaction(item.id)}
                       className={cn(
-                        "min-h-9 rounded-full border px-3 text-xs font-black",
+                        "mt-2 min-h-10 w-full rounded-full border px-3 text-xs font-black",
                         item.reactedByMe
                           ? "border-[#15995d]/20 bg-[#dff7ea] text-[#127c4d]"
                           : "border-black/8 bg-black/[.03] text-black/55",
