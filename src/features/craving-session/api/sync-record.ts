@@ -1,8 +1,8 @@
 "use client";
 
-import { isSupabaseConfigured } from "@/lib/supabase/env";
+import { isSupabaseConfigured } from "@/shared/api/supabase/env";
 
-import type { SessionRecord } from "../model/types";
+import type { SessionRecord } from "@/entities/session/model/types";
 
 export async function syncSessionRecord(record: SessionRecord) {
   if (!isSupabaseConfigured()) return { synced: false as const };

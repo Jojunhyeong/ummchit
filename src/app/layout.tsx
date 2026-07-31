@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
-import { Providers } from "@/components/providers";
+import { Providers } from "./providers";
 
 export const metadata: Metadata = {
   title: "음칫 — 충동과 식사 사이, 잠깐의 틈",

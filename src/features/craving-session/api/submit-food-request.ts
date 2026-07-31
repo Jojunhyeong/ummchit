@@ -1,6 +1,6 @@
 "use client";
 
-import { isSupabaseConfigured } from "@/lib/supabase/env";
+import { isSupabaseConfigured } from "@/shared/api/supabase/env";
 
 export async function submitFoodRequest(foodName: string) {
   if (!isSupabaseConfigured()) {

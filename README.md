@@ -33,6 +33,22 @@ npm run build
 `.env.example`을 참고해 Supabase 프로젝트 URL과 Publishable Key를 설정합니다.
 서비스 역할 키는 서버 환경에서만 사용하며 브라우저에 노출하지 않습니다.
 
+## 프로젝트 구조
+
+Feature-Sliced Design의 단방향 의존성을 따릅니다.
+
+```text
+src/
+├── app/       # Next.js 라우트, API, 전역 Provider
+├── widgets/   # 홈·기록·설정·앱 셸처럼 화면을 조합하는 블록
+├── features/  # 충동 미션, 페이크잇츠, 온보딩 같은 사용자 기능
+├── entities/  # 음식, 세션, 가상 주문의 타입과 도메인 데이터
+└── shared/    # 공용 UI, Supabase, 유틸리티
+```
+
+상위 레이어만 하위 레이어를 참조하며 `shared`와 `entities`는 특정 화면이나 기능에
+의존하지 않습니다.
+
 ## PWA
 
 프로덕션 환경에서는 `/sw.js`가 등록됩니다. 매니페스트와 192px·512px·maskable

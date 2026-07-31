@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
-import { isSupabaseConfigured } from "@/lib/supabase/env";
-import { createClient } from "@/lib/supabase/server";
+import { isSupabaseConfigured } from "@/shared/api/supabase/env";
+import { createClient } from "@/shared/api/supabase/server";
 
 const ID_PATTERN = /^[a-z0-9_-]{1,50}$/;
 const PERSONAL_INFO_PATTERN = /(01[016789][-.\s]?\d{3,4}[-.\s]?\d{4})|([\w.+-]+@[\w.-]+\.[a-z]{2,})|(https?:\/\/|www\.)/i;
@@ -13,8 +13,9 @@ function toReview(row: {
   food_label: string;
   reason: string;
   nickname: string;
+  user_id: string;
   created_at: string;
-}, reactionCount = 0, reactedByMe = false, reportedByMe = false) {
+}, reactionCount = 0, reactedByMe = false, reportedByMe = false, currentUserId?: string) {
   return {
     id: row.id,
     storeName: row.store_name,
@@ -25,6 +26,7 @@ function toReview(row: {
     reactionCount,
     reactedByMe,
     reportedByMe,
+    authoredByMe: currentUserId === row.user_id,
   };
 }
 
@@ -39,7 +41,7 @@ export async function GET() {
   } = await supabase.auth.getUser();
   const { data, error } = await supabase
     .from("fake_delivery_reviews")
-    .select("id, store_name, food_label, reason, nickname, created_at")
+    .select("id, store_name, food_label, reason, nickname, user_id, created_at")
     .order("created_at", { ascending: false })
     .limit(50);
 
@@ -82,6 +84,7 @@ export async function GET() {
           counts.get(row.id) ?? 0,
           myReactions.has(row.id),
           myReports.has(row.id),
+          user?.id,
         ),
       ),
   });
@@ -127,7 +130,8 @@ export async function POST(request: NextRequest) {
     !ID_PATTERN.test(input.foodId) ||
     !validText(input.storeName, 40) ||
     !validText(input.foodLabel, 30) ||
-    !validText(input.reason, 180)
+    !validText(input.reason, 180) ||
+    input.acceptedCommunityGuidelines !== true
   ) {
     return NextResponse.json(
       { error: { code: "INVALID_REVIEW" } },
@@ -159,7 +163,7 @@ export async function POST(request: NextRequest) {
       reason: reviewText,
       nickname,
     })
-    .select("id, store_name, food_label, reason, nickname, created_at")
+    .select("id, store_name, food_label, reason, nickname, user_id, created_at")
     .single();
 
   if (error) {
@@ -169,5 +173,5 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  return NextResponse.json({ review: toReview(data) }, { status: 201 });
+  return NextResponse.json({ review: toReview(data, 0, false, false, user.id) }, { status: 201 });
 }

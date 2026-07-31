@@ -3,7 +3,8 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
-import type { FakeDeliveryOrder, SessionRecord } from "./types";
+import type { FakeDeliveryOrder } from "@/entities/fake-delivery/model/types";
+import type { SessionRecord } from "@/entities/session/model/types";
 
 interface UmmchitState {
   hasOnboarded: boolean;

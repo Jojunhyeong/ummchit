@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
-import { isSupabaseConfigured } from "@/lib/supabase/env";
-import { createClient } from "@/lib/supabase/server";
+import { isSupabaseConfigured } from "@/shared/api/supabase/env";
+import { createClient } from "@/shared/api/supabase/server";
 
 const OUTCOMES = new Set(["eat", "passed", "unsure"]);
 const FOOD_ID_PATTERN = /^[a-z0-9_-]{1,50}$/;

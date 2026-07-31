@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
-import { isSupabaseConfigured } from "@/lib/supabase/env";
-import { createClient } from "@/lib/supabase/server";
+import { isSupabaseConfigured } from "@/shared/api/supabase/env";
+import { createClient } from "@/shared/api/supabase/server";
 
 export async function POST(
   _request: NextRequest,
